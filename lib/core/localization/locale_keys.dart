@@ -1,0 +1,49 @@
+/// Translation keys. Every user-visible string goes through easy_localization
+/// with one of these keys — no hard-coded copy in widgets.
+abstract final class LocaleKeys {
+  static const appTitle = 'appTitle';
+  static const notices = 'notices';
+  static const all = 'all';
+  static const unread = 'unread';
+  static const read = 'read';
+  static const markAllRead = 'markAllRead';
+  static const allCaughtUp = 'allCaughtUp';
+  static const allCaughtUpBody = 'allCaughtUpBody';
+  static const emptyTitle = 'emptyTitle';
+  static const emptyBody = 'emptyBody';
+  static const errorTitle = 'errorTitle';
+  static const errorBody = 'errorBody';
+  static const retry = 'retry';
+  static const saveFailed = 'saveFailed';
+  static const saveFailedRead = 'saveFailedRead';
+  static const markAllFailed = 'markAllFailed';
+  static const markedRead = 'markedRead';
+  static const markedUnread = 'markedUnread';
+  static const undo = 'undo';
+  static const attachment = 'attachment';
+  static const openAttachment = 'openAttachment';
+  static const newBadge = 'newBadge';
+  static const unreadCount = 'unreadCount';
+  static const categoryAll = 'categoryAll';
+  static const categoryClasses = 'categoryClasses';
+  static const categoryExams = 'categoryExams';
+  static const categoryGeneral = 'categoryGeneral';
+  static const categoryEvents = 'categoryEvents';
+  static const categoryResults = 'categoryResults';
+  static const debugTitle = 'debugTitle';
+  static const failNextLoad = 'failNextLoad';
+  static const failNextLoadBody = 'failNextLoadBody';
+  static const failNextSave = 'failNextSave';
+  static const failNextSaveBody = 'failNextSaveBody';
+  static const emptyResponse = 'emptyResponse';
+  static const emptyResponseBody = 'emptyResponseBody';
+  static const language = 'language';
+  static const theme = 'theme';
+  static const light = 'light';
+  static const dark = 'dark';
+  static const system = 'system';
+  static const loading = 'loading';
+  static const swipeRead = 'swipeRead';
+  static const swipeUnread = 'swipeUnread';
+  static const today = 'today';
+}
