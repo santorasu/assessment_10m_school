@@ -197,6 +197,7 @@ class NoticesScreen extends ConsumerWidget {
   void _showSettings(BuildContext context, WidgetRef ref) {
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       showDragHandle: true,
       builder: (sheetContext) => _SettingsSheet(parentContext: context),
     );
@@ -326,7 +327,7 @@ class _SettingsSheetState extends ConsumerState<_SettingsSheet> {
     final themeMode = ref.watch(themeModeProvider);
     final isBn = context.locale.languageCode == 'bn';
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: EdgeInsets.all(theme.spacing.xl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -358,28 +359,39 @@ class _SettingsSheetState extends ConsumerState<_SettingsSheet> {
               onChanged: (value) => setState(() => flags.emptyResponse = value),
             ),
             const Divider(),
-            Row(
-              children: [
-                Expanded(child: Text(LocaleKeys.language.tr())),
-                SegmentedButton<bool>(
-                  segments: const [
-                    ButtonSegment(value: false, label: Text('EN')),
-                    ButtonSegment(value: true, label: Text('বাংলা')),
-                  ],
-                  selected: {isBn},
-                  onSelectionChanged: (selection) {
-                    context.setLocale(
-                      selection.first ? const Locale('bn') : const Locale('en'),
-                    );
-                    setState(() {});
-                  },
-                ),
-              ],
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: theme.spacing.md,
+                runSpacing: theme.spacing.sm,
+                children: [
+                  Text(LocaleKeys.language.tr()),
+                  SegmentedButton<bool>(
+                    segments: const [
+                      ButtonSegment(value: false, label: Text('EN')),
+                      ButtonSegment(value: true, label: Text('বাংলা')),
+                    ],
+                    selected: {isBn},
+                    onSelectionChanged: (selection) {
+                      context.setLocale(
+                        selection.first
+                            ? const Locale('bn')
+                            : const Locale('en'),
+                      );
+                      setState(() {});
+                    },
+                  ),
+                ],
+              ),
             ),
             SizedBox(height: theme.spacing.md),
-            Row(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(child: Text(LocaleKeys.theme.tr())),
+                Text(LocaleKeys.theme.tr()),
+                SizedBox(height: theme.spacing.sm),
                 SegmentedButton<ThemeMode>(
                   segments: [
                     ButtonSegment(

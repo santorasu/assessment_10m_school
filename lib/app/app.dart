@@ -18,13 +18,16 @@ class Notice101App extends ConsumerWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) => MaterialApp.router(
-        title: LocaleKeys.appTitle.tr(),
+        onGenerateTitle: (_) => LocaleKeys.appTitle.tr(),
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
         darkTheme: AppTheme.dark(),
         themeMode: ref.watch(themeModeProvider),
         routerConfig: appRouter,
-        localizationsDelegates: context.localizationDelegates,
+        localizationsDelegates: [
+          ...context.localizationDelegates,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
         supportedLocales: context.supportedLocales,
         locale: context.locale,
       ),
