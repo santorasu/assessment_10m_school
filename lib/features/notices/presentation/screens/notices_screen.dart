@@ -225,7 +225,14 @@ class _FilterBar extends ConsumerWidget {
           Row(
             children: [
               ChoiceChip(
-                label: Text(LocaleKeys.all.tr()),
+                label: Text(
+                  LocaleKeys.all.tr(),
+                  style: TextStyle(
+                    color: state.filter == NoticeFilter.all
+                        ? Colors.white
+                        : theme.colorScheme.onSurface,
+                  ),
+                ),
                 selected: state.filter == NoticeFilter.all,
                 onSelected: (_) => notifier.setFilter(NoticeFilter.all),
               ),
@@ -234,7 +241,14 @@ class _FilterBar extends ConsumerWidget {
                 label: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(LocaleKeys.unread.tr()),
+                    Text(
+                      LocaleKeys.unread.tr(),
+                      style: TextStyle(
+                        color: state.filter == NoticeFilter.unread
+                            ? Colors.white
+                            : theme.colorScheme.onSurface,
+                      ),
+                    ),
                     if (state.unreadCount > 0) ...[
                       SizedBox(width: spacing.sm),
                       Badge(
@@ -260,7 +274,14 @@ class _FilterBar extends ConsumerWidget {
             child: Row(
               children: [
                 ChoiceChip(
-                  label: Text(LocaleKeys.categoryAll.tr()),
+                  label: Text(
+                    LocaleKeys.categoryAll.tr(),
+                    style: TextStyle(
+                      color: state.category == null
+                          ? Colors.white
+                          : theme.colorScheme.onSurface,
+                    ),
+                  ),
                   selected: state.category == null,
                   onSelected: (_) => notifier.setCategory(null),
                 ),
@@ -268,7 +289,14 @@ class _FilterBar extends ConsumerWidget {
                   SizedBox(width: spacing.sm),
                   ChoiceChip(
                     avatar: Icon(categoryIcon(category), size: 16.sp),
-                    label: Text(categoryLabelKey(category).tr()),
+                    label: Text(
+                      categoryLabelKey(category).tr(),
+                      style: TextStyle(
+                        color: state.category == category
+                            ? Colors.white
+                            : theme.colorScheme.onSurface,
+                      ),
+                    ),
                     selected: state.category == category,
                     onSelected: (_) => notifier.setCategory(category),
                   ),

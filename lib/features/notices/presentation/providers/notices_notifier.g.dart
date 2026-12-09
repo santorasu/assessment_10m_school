@@ -18,7 +18,7 @@ final class NoticesNotifierProvider
     : super(
         from: null,
         argument: null,
-        retry: null,
+        retry: _noRetry,
         name: r'noticesProvider',
         isAutoDispose: true,
         dependencies: null,
@@ -33,7 +33,7 @@ final class NoticesNotifierProvider
   NoticesNotifier create() => NoticesNotifier();
 }
 
-String _$noticesNotifierHash() => r'34119d4e2ddae422a7a4c029a98f035fa8f73864';
+String _$noticesNotifierHash() => r'71df43aa2d9a9f27edaf005dce334d2eac92785f';
 
 abstract class _$NoticesNotifier extends $AsyncNotifier<NoticesState> {
   FutureOr<NoticesState> build();

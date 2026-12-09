@@ -73,150 +73,157 @@ class NoticeCard extends StatelessWidget {
               width: unread ? 1.4 : 1,
             ),
           ),
-          child: IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // Unread accent bar: shape + badge + weight, not colour alone.
-                Container(
-                  width: 6.w,
-                  decoration: BoxDecoration(
-                    color: unread ? scheme.primary : Colors.transparent,
-                    borderRadius: BorderRadius.horizontal(
-                      left: Radius.circular(spacing.cardRadius),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(spacing.cardRadius),
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Unread accent bar: shape + badge + weight, not colour alone.
+                  Container(
+                    width: 6.w,
+                    decoration: BoxDecoration(
+                      color: unread ? scheme.primary : Colors.transparent,
+                      borderRadius: BorderRadius.horizontal(
+                        left: Radius.circular(spacing.cardRadius),
+                      ),
                     ),
                   ),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.all(spacing.lg),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Icon(
-                              categoryIcon(notice.category),
-                              size: 18.sp,
-                              color: scheme.primary,
-                            ),
-                            SizedBox(width: spacing.sm),
-                            Expanded(
-                              child: Text(
-                                categoryLabelKey(notice.category).tr(),
-                                style: theme.textTheme.labelMedium?.copyWith(
-                                  color: scheme.primary,
-                                ),
-                              ),
-                            ),
-                            if (unread)
-                              Container(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: spacing.sm,
-                                  vertical: 2.h,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: scheme.error,
-                                  borderRadius: BorderRadius.circular(999.r),
-                                ),
-                                child: Text(
-                                  LocaleKeys.newBadge.tr(),
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 10.sp,
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: 0.6,
-                                  ),
-                                ),
-                              )
-                            else
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.all(spacing.lg),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
                               Icon(
-                                Icons.done_all,
+                                categoryIcon(notice.category),
                                 size: 18.sp,
-                                color: scheme.onSurface.withValues(alpha: 0.45),
-                              ),
-                          ],
-                        ),
-                        SizedBox(height: spacing.sm),
-                        Text(
-                          notice.title(language),
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: unread
-                                ? FontWeight.w800
-                                : FontWeight.w500,
-                            color: scheme.onSurface.withValues(
-                              alpha: unread ? 1 : 0.62,
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: spacing.xs),
-                        AnimatedSize(
-                          duration: const Duration(milliseconds: 260),
-                          curve: Curves.easeInOut,
-                          alignment: Alignment.topCenter,
-                          child: Text(
-                            notice.body(language),
-                            maxLines: expanded ? null : 2,
-                            overflow: expanded
-                                ? TextOverflow.visible
-                                : TextOverflow.ellipsis,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: scheme.onSurface.withValues(
-                                alpha: unread ? 0.88 : 0.58,
-                              ),
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: spacing.md),
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.schedule,
-                              size: 15.sp,
-                              color: scheme.onSurface.withValues(alpha: 0.55),
-                            ),
-                            SizedBox(width: spacing.xs),
-                            Text(
-                              _timeLabel(context),
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: scheme.onSurface.withValues(alpha: 0.6),
-                              ),
-                            ),
-                            const Spacer(),
-                            if (pending)
-                              SizedBox(
-                                width: 16.w,
-                                height: 16.w,
-                                child: const CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            else
-                              Icon(
-                                expanded
-                                    ? Icons.expand_less
-                                    : Icons.expand_more,
                                 color: scheme.primary,
                               ),
-                          ],
-                        ),
-                        if (expanded && notice.attachmentUrl != null) ...[
-                          SizedBox(height: spacing.md),
-                          ActionChip(
-                            avatar: const Icon(Icons.attach_file, size: 16),
-                            label: Text(LocaleKeys.attachment.tr()),
-                            tooltip: LocaleKeys.openAttachment.tr(),
-                            onPressed: () => launchUrl(
-                              Uri.parse(notice.attachmentUrl!),
-                              mode: LaunchMode.externalApplication,
+                              SizedBox(width: spacing.sm),
+                              Expanded(
+                                child: Text(
+                                  categoryLabelKey(notice.category).tr(),
+                                  style: theme.textTheme.labelMedium?.copyWith(
+                                    color: scheme.primary,
+                                  ),
+                                ),
+                              ),
+                              if (unread)
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: spacing.sm,
+                                    vertical: 2.h,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: scheme.error,
+                                    borderRadius: BorderRadius.circular(999.r),
+                                  ),
+                                  child: Text(
+                                    LocaleKeys.newBadge.tr(),
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 10.sp,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: 0.6,
+                                    ),
+                                  ),
+                                )
+                              else
+                                Icon(
+                                  Icons.done_all,
+                                  size: 18.sp,
+                                  color: scheme.onSurface.withValues(
+                                    alpha: 0.45,
+                                  ),
+                                ),
+                            ],
+                          ),
+                          SizedBox(height: spacing.sm),
+                          Text(
+                            notice.title(language),
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: unread
+                                  ? FontWeight.w800
+                                  : FontWeight.w500,
+                              color: scheme.onSurface.withValues(
+                                alpha: unread ? 1 : 0.62,
+                              ),
                             ),
                           ),
+                          SizedBox(height: spacing.xs),
+                          AnimatedSize(
+                            duration: const Duration(milliseconds: 260),
+                            curve: Curves.easeInOut,
+                            alignment: Alignment.topCenter,
+                            child: Text(
+                              notice.body(language),
+                              maxLines: expanded ? null : 2,
+                              overflow: expanded
+                                  ? TextOverflow.visible
+                                  : TextOverflow.ellipsis,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: scheme.onSurface.withValues(
+                                  alpha: unread ? 0.88 : 0.58,
+                                ),
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: spacing.md),
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.schedule,
+                                size: 15.sp,
+                                color: scheme.onSurface.withValues(alpha: 0.55),
+                              ),
+                              SizedBox(width: spacing.xs),
+                              Text(
+                                _timeLabel(context),
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: scheme.onSurface.withValues(
+                                    alpha: 0.6,
+                                  ),
+                                ),
+                              ),
+                              const Spacer(),
+                              if (pending)
+                                SizedBox(
+                                  width: 16.w,
+                                  height: 16.w,
+                                  child: const CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              else
+                                Icon(
+                                  expanded
+                                      ? Icons.expand_less
+                                      : Icons.expand_more,
+                                  color: scheme.primary,
+                                ),
+                            ],
+                          ),
+                          if (expanded && notice.attachmentUrl != null) ...[
+                            SizedBox(height: spacing.md),
+                            ActionChip(
+                              avatar: const Icon(Icons.attach_file, size: 16),
+                              label: Text(LocaleKeys.attachment.tr()),
+                              tooltip: LocaleKeys.openAttachment.tr(),
+                              onPressed: () => launchUrl(
+                                Uri.parse(notice.attachmentUrl!),
+                                mode: LaunchMode.externalApplication,
+                              ),
+                            ),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

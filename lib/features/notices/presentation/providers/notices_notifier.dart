@@ -8,9 +8,13 @@ part 'notices_notifier.g.dart';
 
 /// Result of an optimistic save, so the UI can show a kind snackbar with
 /// Retry instead of a raw error.
+/// Disable Riverpod's automatic retry so the error state stays visible
+/// until the user taps Retry.
+Duration? _noRetry(int retryCount, Object error) => null;
+
 enum SaveResult { success, failed, ignored }
 
-@riverpod
+@Riverpod(retry: _noRetry)
 class NoticesNotifier extends _$NoticesNotifier {
   @override
   Future<NoticesState> build() async {

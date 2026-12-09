@@ -107,6 +107,7 @@ abstract final class AppTheme {
     final spacing = AppSpacing.scaled();
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'Roboto',
       brightness: brightness,
       colorScheme: scheme,
       scaffoldBackgroundColor: isDark
@@ -133,6 +134,7 @@ abstract final class AppTheme {
         elevation: 0,
         foregroundColor: scheme.onSurface,
         titleTextStyle: TextStyle(
+          fontFamily: 'Roboto',
           fontSize: 20.sp,
           fontWeight: FontWeight.w800,
           color: scheme.onSurface,
@@ -144,7 +146,11 @@ abstract final class AppTheme {
         ),
         side: BorderSide(color: scheme.outlineVariant),
         selectedColor: scheme.primary,
-        labelStyle: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w600),
+        labelStyle: TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 13.sp,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
