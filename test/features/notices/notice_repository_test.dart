@@ -35,7 +35,6 @@ void main() {
     final flags = DebugFlags();
     final repo = await buildRepo(flags);
     await repo.markRead('n_001');
-    // Simulate restart: new Dio + fresh mock seed, same SharedPreferences.
     final prefs = await SharedPreferences.getInstance();
     final dio = Dio(BaseOptions(baseUrl: 'https://mock.notice101.local'))
       ..httpClientAdapter = MockNoticeApiAdapter(

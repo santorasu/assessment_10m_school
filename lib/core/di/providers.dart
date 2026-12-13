@@ -9,8 +9,6 @@ import '../../features/notices/data/repositories/notice_repository_impl.dart';
 import '../../features/notices/domain/repositories/notice_repository.dart';
 import '../debug/debug_flags.dart';
 
-/// Composition root. This is the only place that wires data-layer
-/// implementations to domain contracts; screens never import data.
 final sharedPreferencesProvider = Provider<SharedPreferences>(
   (ref) => throw UnimplementedError('Overridden in main()'),
 );

@@ -4,7 +4,6 @@ part 'notice.freezed.dart';
 
 enum NoticeCategory { classes, exams, general, events, results }
 
-/// Domain entity. Presentation depends on this, never on DTOs or Dio.
 @freezed
 abstract class Notice with _$Notice {
   const factory Notice({
@@ -14,8 +13,6 @@ abstract class Notice with _$Notice {
     required String titleBn,
     required String bodyEn,
     required String bodyBn,
-
-    /// Clock time from the mock API, e.g. "09:45:00".
     required String publishedAt,
     required bool isRead,
     String? attachmentUrl,

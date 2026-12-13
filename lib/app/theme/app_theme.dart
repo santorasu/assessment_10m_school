@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// Brand palette from the brief.
 abstract final class AppColors {
   static const primary = Color(0xFF0891B2);
   static const primarySoft = Color(0xFFE6F6FA);
@@ -9,8 +8,6 @@ abstract final class AppColors {
   static const danger = Color(0xFFE5484D);
 }
 
-/// Spacing/radius tokens. Widgets read these from the theme instead of
-/// sprinkling magic numbers; values scale with flutter_screenutil.
 @immutable
 class AppSpacing extends ThemeExtension<AppSpacing> {
   const AppSpacing({

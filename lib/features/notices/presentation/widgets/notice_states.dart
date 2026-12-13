@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../core/localization/locale_keys.dart';
 
-/// Skeleton placeholders shown during the 5-second mock load.
 class NoticeSkeletonList extends StatefulWidget {
   const NoticeSkeletonList({super.key});
 

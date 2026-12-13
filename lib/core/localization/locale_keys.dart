@@ -1,5 +1,3 @@
-/// Translation keys. Every user-visible string goes through easy_localization
-/// with one of these keys — no hard-coded copy in widgets.
 abstract final class LocaleKeys {
   static const appTitle = 'appTitle';
   static const notices = 'notices';

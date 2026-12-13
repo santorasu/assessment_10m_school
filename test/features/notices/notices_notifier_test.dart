@@ -103,7 +103,6 @@ void main() {
     final notifier = container.read(noticesProvider.notifier);
 
     final first = notifier.setRead('a', true);
-    // Optimistic state is visible immediately.
     expect(
       container.read(noticesProvider).value!.notices.single.isRead,
       isTrue,

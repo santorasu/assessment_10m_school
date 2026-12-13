@@ -12,7 +12,6 @@ Future<void> main() async {
   await EasyLocalization.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
 
-  // Screenshot/demo helpers: ?failLoad=1 or ?empty=1 on web.
   final query = Uri.base.queryParameters;
   final debugFlags = DebugFlags(
     failNextLoad: query['failLoad'] == '1',

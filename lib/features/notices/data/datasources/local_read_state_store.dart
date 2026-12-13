@@ -2,8 +2,6 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Persists read flags locally so they survive an app restart, even though
-/// the mock API itself is in-memory only.
 class LocalReadStateStore {
   LocalReadStateStore(this._prefs);
 

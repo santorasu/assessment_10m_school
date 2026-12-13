@@ -6,10 +6,6 @@ import 'notices_state.dart';
 
 part 'notices_notifier.g.dart';
 
-/// Result of an optimistic save, so the UI can show a kind snackbar with
-/// Retry instead of a raw error.
-/// Disable Riverpod's automatic retry so the error state stays visible
-/// until the user taps Retry.
 Duration? _noRetry(int retryCount, Object error) => null;
 
 enum SaveResult { success, failed, ignored }
@@ -49,8 +45,6 @@ class NoticesNotifier extends _$NoticesNotifier {
     state = AsyncData(current.copyWith(category: category));
   }
 
-  /// Expand/collapse in place. Opening an unread notice marks it read
-  /// optimistically; a failed save rolls the flag back.
   Future<SaveResult> toggleExpanded(Notice notice) async {
     final current = _current;
     if (current == null) return SaveResult.ignored;
@@ -64,7 +58,6 @@ class NoticesNotifier extends _$NoticesNotifier {
     return SaveResult.success;
   }
 
-  /// Optimistic read/unread with rollback and double-tap protection.
   Future<SaveResult> setRead(String id, bool isRead) async {
     final current = _current;
     if (current == null || current.pendingIds.contains(id)) {
@@ -99,7 +92,6 @@ class NoticesNotifier extends _$NoticesNotifier {
       }
       return SaveResult.success;
     } catch (_) {
-      // Roll back kindly: restore the exact previous list.
       final latest = _current;
       if (latest != null) {
         state = AsyncData(

@@ -85,14 +85,12 @@ void main() {
         }
       }
 
-      // Expand notice and step through animation frames.
       await tester.tap(find.text('বিজ্ঞান মেলার নিবন্ধন শুরু'));
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 20));
       }
       await tester.pumpAndSettle();
 
-      // Collapse notice and step through shrinking AnimatedSize frames.
       await tester.tap(find.text('বিজ্ঞান মেলার নিবন্ধন শুরু'));
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 20));
@@ -140,11 +138,9 @@ void main() {
         }
       }
 
-      // Expand the longer English body so switching to Bangla shrinks AnimatedSize.
       await tester.tap(find.text('Science fair registration open'));
       await tester.pumpAndSettle();
 
-      // Open the settings bottom sheet on a 390x844 phone viewport.
       await tester.tap(find.byIcon(Icons.tune));
       await tester.pumpAndSettle();
 

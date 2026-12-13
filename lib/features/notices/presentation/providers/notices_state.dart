@@ -13,8 +13,6 @@ abstract class NoticesState with _$NoticesState {
     @Default(NoticeFilter.all) NoticeFilter filter,
     NoticeCategory? category,
     String? expandedId,
-
-    /// Ids with an in-flight save; also the double-tap guard.
     @Default(<String>{}) Set<String> pendingIds,
     @Default(false) bool markingAll,
   }) = _NoticesState;

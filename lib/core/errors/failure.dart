@@ -1,4 +1,3 @@
-/// A friendly, user-safe failure. Raw transport errors never reach the UI.
 sealed class Failure implements Exception {
   const Failure(this.message);
   final String message;

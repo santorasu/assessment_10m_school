@@ -37,8 +37,6 @@ class NoticeCard extends StatelessWidget {
   final bool expanded;
   final bool pending;
   final VoidCallback onTap;
-
-  /// Returns true when the swipe action was accepted (item stays in list).
   final Future<bool> Function() onSwipeToggleRead;
 
   String _timeLabel(BuildContext context) {
@@ -77,7 +75,6 @@ class NoticeCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(spacing.cardRadius),
             child: Stack(
               children: [
-                // Unread accent bar: shape + badge + weight, not colour alone.
                 Positioned(
                   left: 0,
                   top: 0,
@@ -234,7 +231,7 @@ class NoticeCard extends StatelessWidget {
       direction: DismissDirection.horizontal,
       confirmDismiss: (_) async {
         await onSwipeToggleRead();
-        return false; // Item stays; only its read flag flips.
+        return false;
       },
       background: _swipeBackground(
         context,

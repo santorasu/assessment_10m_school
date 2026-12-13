@@ -1,5 +1,3 @@
-/// Fictional mock payload. The brief's JSON lists 5 notices while the text
-/// asks for 12, so 7 similar fictional notices were added in the same shape.
 const mockNoticesJson = <Map<String, dynamic>>[
   {
     'id': 'n_001',

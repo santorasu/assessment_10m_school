@@ -6,17 +6,6 @@ import 'package:dio/dio.dart';
 import '../../../../core/debug/debug_flags.dart';
 import 'mock_notice_data.dart';
 
-/// A Dio [HttpClientAdapter] that behaves like the brief's mock API:
-///
-/// - `GET /notices` → `{ server_time, notices: [...] }` after [loadDelay]
-///   (5 seconds by default, so skeleton loading is clearly visible).
-/// - `GET /notices?filter=unread` → only unread notices.
-/// - `POST /notices/{id}/read` → `{ id, is_read: true }`
-/// - `POST /notices/{id}/unread` → `{ id, is_read: false }` (swipe bonus)
-/// - `POST /notices/read-all` → `{ updated: <count> }`
-///
-/// Read flags live in memory here, so the next GET returns the new state.
-/// Failures are deterministic via [DebugFlags] — never random.
 class MockNoticeApiAdapter implements HttpClientAdapter {
   MockNoticeApiAdapter({
     required this.debugFlags,

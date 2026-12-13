@@ -28,7 +28,6 @@ class NoticeRepositoryImpl implements NoticeRepository {
           )
           .map((dto) {
             final entity = dto.toEntity();
-            // Local flags win over the freshly-seeded mock API after restart.
             final local = localFlags[entity.id];
             return local == null ? entity : entity.copyWith(isRead: local);
           })

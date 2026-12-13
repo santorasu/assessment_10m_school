@@ -65,8 +65,6 @@ Future<void> _loadFonts() async {
 }
 
 void main() {
-  // Golden screenshots are generated one-by-one (see README); they are
-  // skipped in the normal test run to avoid localization asset races.
   final skipScreenshots = Platform.environment['SCREENSHOTS'] != '1';
   TestWidgetsFlutterBinding.ensureInitialized();
 
